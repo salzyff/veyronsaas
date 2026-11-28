@@ -19,15 +19,13 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   const maxWidth = narrow ? "max-w-3xl" : "max-w-5xl";
 
   return (
-    <div className={`mx-auto mb-20 ${alignCls} ${maxWidth}`}>
+    <div className={`mx-auto mb-24 ${alignCls} ${maxWidth}`}>
       {eyebrow && (
-        <span className="block text-[10px] font-heading font-semibold tracking-widest uppercase text-champagne mb-5">
+        <span className="block text-[10px] font-heading font-bold tracking-widest uppercase text-champagne mb-6">
           {eyebrow}
         </span>
       )}
-      <h2
-        className="text-h1 font-heading font-bold mb-6 text-balance tracking-tight"
-      >
+      <h2 className="text-h1 font-heading font-bold mb-8 text-balance tracking-tight">
         {title}
       </h2>
       {description && (

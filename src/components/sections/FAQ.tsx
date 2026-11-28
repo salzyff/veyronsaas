@@ -11,20 +11,20 @@ export const FAQ = () => {
   };
 
   return (
-    <section className="bg-ivory text-midnight">
+    <section className="bg-[#0F1726]">
       <div className="container-section px-6">
-        <div className="mx-auto text-center max-w-4xl mb-20">
-          <span className="eyebrow text-midnight">Questions</span>
-          <h2 className="text-h1 font-heading font-bold mb-6 text-balance tracking-tight">
+        <div className="mx-auto text-center max-w-4xl mb-24">
+          <span className="eyebrow text-champagne">Questions</span>
+          <h2 className="text-h1 font-heading font-bold mb-8 text-balance tracking-tight">
             Frequently asked questions
           </h2>
-          <p className="text-slate-700 text-small mb-0">
+          <p className="text-small text-slate-400 mb-0">
             Straight answers for decision-makers considering a project with
             VAYRON.
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-5">
+        <div className="max-w-3xl mx-auto space-y-6">
           {FAQS.map((item, index) => {
             const isOpen = open === index;
             return (
@@ -33,15 +33,15 @@ export const FAQ = () => {
                 initial={false}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="group border border-white/10 rounded-none"
+                className="group border border-white/5 elegant-card hover:border-champagne/40"
               >
                 <button
                   onClick={() => toggle(index)}
-                  className="flex w-full items-center justify-between px-8 py-6 text-left transition-colors"
+                  className="flex w-full items-center justify-between px-10 py-8 text-left transition-colors duration-300"
                   aria-expanded={isOpen}
                   aria-controls={`faq-${index}`}
                 >
-                  <h3 className="text-h3 font-heading font-bold text-midnight group-hover:text-champagne transition-colors flex-1 pr-8 tracking-tight">
+                  <h3 className="text-h3 font-heading font-bold text-ivory group-hover:text-champagne transition-colors duration-300 flex-1 pr-10 tracking-tight">
                     {item.question}
                   </h3>
                   {isOpen ? (
@@ -56,9 +56,9 @@ export const FAQ = () => {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="px-8 pb-8"
+                      className="px-10 pb-10"
                     >
-                      <p className="text-slate-700 text-small leading-relaxed" id={`faq-${index}`}>
+                      <p className="text-small text-slate-400 leading-relaxed" id={`faq-${index}`}>
                         {item.answer}
                       </p>
                     </motion.div>

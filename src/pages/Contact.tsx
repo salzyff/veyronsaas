@@ -218,8 +218,8 @@ export const Contact = () => {
       <main className="flex-grow">
         <section className="container-section px-6">
           {status === "success" ? (
-            <div className="mx-auto text-center max-w-2xl py-24">
-              <div className="flex justify-center mb-10">
+            <div className="mx-auto text-center max-w-2xl py-28">
+              <div className="flex justify-center mb-12">
                 <div className="w-16 h-16 rounded-none border border-champagne flex items-center justify-center bg-champagne text-midnight">
                   <svg
                     width="32"
@@ -227,7 +227,7 @@ export const Contact = () => {
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="3"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
@@ -235,15 +235,15 @@ export const Contact = () => {
                   </svg>
                 </div>
               </div>
-              <h2 className="text-h1 font-heading font-bold mb-6 tracking-tight">
+              <h2 className="text-h1 font-heading font-bold mb-8 tracking-tight">
                 Thank you, {data.name.split(" ")[0]}
               </h2>
               {submitMessage && (
-                <p className="text-slate-400 text-small mb-10 leading-relaxed max-w-lg mx-auto">
+                <p className="text-small text-slate-400 mb-14 leading-relaxed max-w-lg mx-auto">
                   {submitMessage}
                 </p>
               )}
-              <p className="text-slate-400 text-small mb-14 leading-relaxed">
+              <p className="text-small text-slate-400 mb-16 leading-relaxed">
                 We review every message personally and will get back to you
                 within one business day with initial thoughts and next steps.
               </p>
@@ -253,50 +253,47 @@ export const Contact = () => {
             </div>
           ) : (
             <div className="max-w-4xl mx-auto">
-              <div className="grid lg:grid-cols-2 gap-20">
-                <div className="space-y-10">
+              <div className="grid lg:grid-cols-2 gap-24">
+                <div className="space-y-12">
                   <span className="eyebrow">Contact</span>
-                  <h1 className="text-h1 font-heading font-bold mb-8 text-balance tracking-tight">
+                  <h1 className="text-h1 font-heading font-bold mb-10 text-balance tracking-tight">
                     Start your project
                   </h1>
-                  <p className="text-slate-400 text-small leading-relaxed max-w-lg">
+                  <p className="text-small text-slate-400 leading-relaxed max-w-lg">
                     Tell us about your organisation, what you want to build and
                     your budget range. We will respond with a clear proposal,
                     timeline and investment estimate.
                   </p>
-                  <div className="space-y-8 mt-8">
+                  <div className="space-y-10 mt-12">
                     {SITE_CONFIG.contact.email && (
-                      <div className="flex items-start gap-4">
-                        <span className="text-champagne shrink-0 mt-[4px]">
+                      <div className="flex items-start gap-5">
+                        <span className="text-champagne shrink-0 mt-[5px]">
                           ✉
                         </span>
                         <p className="text-small text-slate-400 leading-relaxed">
                           <a
                             href={`mailto:${SITE_CONFIG.contact.email}`}
-                            className="text-champagne hover:text-ivory transition-colors underline underline-offset-4"
+                            className="text-champagne hover:text-ivory transition-colors duration-300 underline underline-offset-4"
                           >
                             {SITE_CONFIG.contact.email}
                           </a>
                         </p>
                       </div>
                     )}
-                    <div className="flex items-start gap-4">
-                      <span className="text-champagne shrink-0 mt-[4px]">
+                    <div className="flex items-start gap-5">
+                      <span className="text-champagne shrink-0 mt-[5px]">
                         🌍
                       </span>
                       <p className="text-small text-slate-400 leading-relaxed">
-                        Serving {SITE_CONFIG.contact.markets.join(", ")} and
-                        international markets
+                        Serving {SITE_CONFIG.contact.markets.join(", ")} and international markets
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+                <form onSubmit={handleSubmit} className="space-y-10" noValidate>
                   {!backendConfigured && (
-                    <div
-                      className="rounded-none border border-white/10 bg-white/5 p-6 mb-4"
-                    >
+                    <div className="rounded-none border border-white/5 bg-[#0F1726]/30 p-8">
                       <p className="text-amber-300 text-small">
                         The contact form backend is not configured. Enquiries
                         cannot be submitted until VITE_CONTACT_FORM_ENDPOINT is
@@ -305,8 +302,8 @@ export const Contact = () => {
                     </div>
                   )}
 
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="space-y-3">
+                  <div className="grid md:grid-cols-2 gap-10">
+                    <div className="space-y-4">
                       <label
                         className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
                         htmlFor="name"
@@ -320,8 +317,8 @@ export const Contact = () => {
                         value={data.name}
                         onChange={handleChange}
                         className={cn(
-                          "w-full px-5 py-4 rounded-none border bg-midnight/50 text-ivory placeholder-slate-600 focus:ring-2 focus:ring-champagne transition-colors",
-                          errors.name ? "border-red-500" : "border-white/20"
+                          "w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory placeholder-slate-600 focus:ring-1 focus:ring-champagne transition-colors duration-300",
+                          errors.name ? "border-red-500" : "border-white/10"
                         )}
                         placeholder="Your name"
                         required
@@ -332,7 +329,7 @@ export const Contact = () => {
                         </p>
                       )}
                     </div>
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       <label
                         className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
                         htmlFor="email"
@@ -346,8 +343,8 @@ export const Contact = () => {
                         value={data.email}
                         onChange={handleChange}
                         className={cn(
-                          "w-full px-5 py-4 rounded-none border bg-midnight/50 text-ivory placeholder-slate-600 focus:ring-2 focus:ring-champagne transition-colors",
-                          errors.email ? "border-red-500" : "border-white/20"
+                          "w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory placeholder-slate-600 focus:ring-1 focus:ring-champagne transition-colors duration-300",
+                          errors.email ? "border-red-500" : "border-white/10"
                         )}
                         placeholder="you@company.com"
                         required
@@ -360,7 +357,7 @@ export const Contact = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     <label
                       className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
                       htmlFor="company"
@@ -373,13 +370,13 @@ export const Contact = () => {
                       type="text"
                       value={data.company}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 rounded-none border bg-midnight/50 text-ivory placeholder-slate-600 focus:ring-2 focus:ring-champagne transition-colors border-white/20"
+                      className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory placeholder-slate-600 focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10"
                       placeholder="Your company (optional)"
                     />
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="space-y-3">
+                  <div className="grid md:grid-cols-2 gap-10">
+                    <div className="space-y-4">
                       <label
                         className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
                         htmlFor="country"
@@ -391,7 +388,7 @@ export const Contact = () => {
                         name="country"
                         value={data.country}
                         onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-none border bg-midnight/50 text-ivory focus:ring-2 focus:ring-champagne transition-colors border-white/20 appearance-none"
+                        className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10 appearance-none"
                       >
                         <option value="">Select a country</option>
                         {COUNTRIES.map((c) => (
@@ -406,7 +403,7 @@ export const Contact = () => {
                         </p>
                       )}
                     </div>
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       <label
                         className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
                         htmlFor="projectType"
@@ -418,7 +415,7 @@ export const Contact = () => {
                         name="projectType"
                         value={data.projectType}
                         onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-none border bg-midnight/50 text-ivory focus:ring-2 focus:ring-champagne transition-colors border-white/20 appearance-none"
+                        className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10 appearance-none"
                       >
                         <option value="">Select a service type</option>
                         {Object.entries(PROJECT_TYPES).map(
@@ -437,8 +434,8 @@ export const Contact = () => {
                     </div>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="space-y-3">
+                  <div className="grid md:grid-cols-2 gap-10">
+                    <div className="space-y-4">
                       <label
                         className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
                         htmlFor="budgetRange"
@@ -450,7 +447,7 @@ export const Contact = () => {
                         name="budgetRange"
                         value={data.budgetRange}
                         onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-none border bg-midnight/50 text-ivory focus:ring-2 focus:ring-champagne transition-colors border-white/20 appearance-none"
+                        className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10 appearance-none"
                       >
                         <option value="">Select a budget range</option>
                         {SITE_CONFIG.currencies.flatMap((currency) =>
@@ -470,7 +467,7 @@ export const Contact = () => {
                         </p>
                       )}
                     </div>
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       <label
                         className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
                         htmlFor="preferredContact"
@@ -482,7 +479,7 @@ export const Contact = () => {
                         name="preferredContact"
                         value={data.preferredContact}
                         onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-none border bg-midnight/50 text-ivory focus:ring-2 focus:ring-champagne transition-colors border-white/20 appearance-none"
+                        className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10 appearance-none"
                       >
                         {Object.entries(PREFERRED_CONTACT).map(
                           ([value, label]) => (
@@ -500,7 +497,7 @@ export const Contact = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     <label
                       className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
                       htmlFor="message"
@@ -513,7 +510,7 @@ export const Contact = () => {
                       value={data.message}
                       onChange={handleChange}
                       rows={6}
-                      className="w-full px-5 py-4 rounded-none border bg-midnight/50 text-ivory placeholder-slate-600 focus:ring-2 focus:ring-champagne transition-colors border-white/20"
+                      className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory placeholder-slate-600 focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10"
                       placeholder="What do you want to build, and why?"
                     />
                     {errors.message && (
@@ -523,25 +520,25 @@ export const Contact = () => {
                     )}
                   </div>
 
-                  <div className="space-y-3">
-                    <div className="flex items-start gap-4">
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-5">
                       <input
                         id="privacyConsent"
                         name="privacyConsent"
                         type="checkbox"
                         checked={data.privacyConsent}
                         onChange={handleChange}
-                        className="mt-[3px] rounded-none border bg-midnight/50 text-champagne focus:ring-champagne transition-colors border-white/20"
+                        className="mt-[3px] rounded-none border bg-midnight/30 text-champagne focus:ring-champagne transition-colors duration-300 border-white/10"
                       />
                       <label
-                        className="text-slate-400 text-small leading-relaxed"
+                        className="text-small text-slate-400 leading-relaxed"
                         htmlFor="privacyConsent"
                       >
                         I consent to VAYRON Technologies processing my details
                         in accordance with the{" "}
                         <a
                           href="/privacy"
-                          className="text-champagne hover:text-ivory underline underline-offset-4"
+                          className="text-champagne hover:text-ivory transition-colors duration-300 underline underline-offset-4"
                         >
                           Privacy Policy
                         </a>

@@ -1,25 +1,29 @@
 # VAYRON Technologies
 
-Premium international technology agency brand identity and production website — editorial design overhaul.
+Premium international technology agency brand identity and production website — elegant design overhaul.
 
-## Brand
+## Design Direction
 
-- **Name:** VAYRON Technologies (provisional working brand name — trademark and domain clearance NOT completed)
-- **Tagline:** Built for what comes next.
-- **Colours:** Midnight `#101820`, Champagne `#D5B98C`, Ivory `#F5F2EB`, Slate `#77838B`
-- **Typography:** Headings — Manrope; Body — Inter
-- **Logo:** Geometric V monogram + custom wordmark (`src/components/ui/Logo.tsx`)
+**Elegant, restrained, editorial technology brand.**
 
-## Design direction
+Brand palette:
+- **Midnight:** `#0B1118` (backgrounds)
+- **Champagne:** `#C9AE7C` (accents, links, highlights)
+- **Ivory:** `#F7F5F0` (text highlights, light sections)
+- **Slate:** `#64748B` (muted text)
 
-Premium, restrained, editorial technology brand.
+Typography:
+- **Headings:** Manrope (bold, tight tracking)
+- **Body:** Inter (relaxed line-height, elegant proportions)
 
-- Strong typographic hero composition with clear visual hierarchy
-- Intentional white space; no gradients, no glowing effects, no floating decorative shapes
-- No rounded cards; zero-border-radius design language
-- Consistent border radii: none (`rounded-none`)
-- No fake statistics, testimonials, or client claims
-- Each page has its own layout identity while maintaining consistent branding
+Design principles:
+- Zero rounded corners (`rounded-none`) — clean, architectural edges
+- Generous whitespace and breathing room
+- Strong typographic hierarchy with clamp-based fluid type
+- No gradients, no glows, no floating decorative shapes
+- No repetitive card grids — each section has its own layout identity
+- Subtle borders (`border-white/5`) with Champagne hover states
+- Smooth 300ms transitions throughout
 
 ## Tech stack
 
@@ -121,7 +125,9 @@ npm run test
 
 Tests cover contact form validation, submission success/error handling, duplicate submission prevention, and mobile navigation behaviour.
 
+### Quality verification
+
 - **TypeScript:** `tsc --noEmit` passes clean
 - **Tests:** 15/15 passing across 3 test files
-- **Build:** Production build succeeds (~513 KB JS, ~18 KB CSS)
+- **Build:** Production build succeeds (~515 KB JS, ~18 KB CSS)
 - **Routes:** All 7 routes return HTTP 200

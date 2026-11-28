@@ -45,27 +45,27 @@ export const Navbar = () => {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-midnight/80 backdrop-blur-md"
+      className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-midnight/70 backdrop-blur-lg"
       aria-label="Main navigation"
     >
       <div className="container-section px-6">
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between py-5">
           <Link
             to="/"
             className="flex items-center gap-3"
             aria-label="VAYRON Technologies homepage"
           >
             <Logo className="w-6 h-5 md:w-7 md:h-6" />
-            <Wordmark className="text-xs md:text-sm" />
+            <Wordmark className="text-xs md:text-sm tracking-[-0.01em]" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 text-[12px] font-heading font-semibold tracking-tight">
+          <div className="hidden md:flex items-center gap-8 text-[12px] font-heading font-medium tracking-tight">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.name}
                 to={link.href}
                 className={cn(
-                  "text-slate-300 hover:text-ivory transition-colors",
+                  "text-slate-400 hover:text-ivory transition-colors duration-300",
                   location.pathname === link.href ? "text-champagne" : ""
                 )}
               >
@@ -81,7 +81,7 @@ export const Navbar = () => {
 
           <button
             onClick={toggleMenu}
-            className="md:hidden p-2 text-slate-300 hover:text-ivory rounded-none focus-visible:ring-2 focus-visible:ring-champagne"
+            className="md:hidden p-2 text-slate-400 hover:text-ivory rounded-none focus-visible:ring-1 focus-visible:ring-champagne"
             aria-expanded={isOpen}
             aria-label="Toggle navigation menu"
             aria-controls="mobile-menu"
@@ -102,7 +102,7 @@ export const Navbar = () => {
             id="mobile-menu"
             role="menu"
           >
-            <div className="px-6 py-6 space-y-4">
+            <div className="px-6 py-8 space-y-4">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.name}
@@ -110,14 +110,14 @@ export const Navbar = () => {
                   onClick={closeMenu}
                   role="menuitem"
                   className={cn(
-                    "block py-3 text-base font-heading font-semibold tracking-tight",
-                    location.pathname === link.href ? "text-champagne" : "text-slate-300 hover:text-ivory"
+                    "block py-4 text-base font-heading font-medium tracking-tight",
+                    location.pathname === link.href ? "text-champagne" : "text-slate-400 hover:text-ivory transition-colors"
                   )}
                 >
                   {link.name}
                 </Link>
               ))}
-              <div className="pt-4">
+              <div className="pt-6">
                 <Button variant="primary" className="w-full" asChild={false} onClick={closeMenu}>
                   Start a Project
                 </Button>

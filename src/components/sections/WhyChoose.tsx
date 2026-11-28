@@ -24,30 +24,30 @@ const POINTS = [
 ];
 
 export const WhyChoose = () => (
-  <section className="bg-ivory text-midnight">
+  <section className="bg-[#0F1726]">
     <div className="container-section px-6">
-      <div className="mx-auto text-center max-w-4xl mb-20">
-        <span className="eyebrow text-midnight">Why VAYRON</span>
-        <h2 className="text-h1 font-heading font-bold mb-6 text-balance tracking-tight">
+      <div className="mx-auto text-center max-w-4xl mb-24">
+        <span className="eyebrow text-champagne">Why VAYRON</span>
+        <h2 className="text-h1 font-heading font-bold mb-8 text-balance tracking-tight">
           A technology partner for serious business
         </h2>
       </div>
 
-      <div className="space-y-12 max-w-4xl mx-auto">
+      <div className="space-y-16 max-w-4xl mx-auto">
         {POINTS.map((point, i) => (
           <motion.div
             key={point.title}
             whileHover={{ x: -8 }}
-            className="flex gap-6 items-start border-l-2 border-champagne pl-8"
+            className="flex gap-8 items-start border-l-2 border-champagne pl-8"
           >
-            <div className="shrink-0 w-8 h-8 rounded-none flex items-center justify-center bg-champagne text-midnight font-heading font-bold text-sm">
+            <div className="shrink-0 w-9 h-9 rounded-none flex items-center justify-center bg-champagne text-midnight font-heading font-bold text-sm">
               {String.fromCharCode(65 + i)}
             </div>
             <div>
-              <h3 className="text-h3 font-heading font-bold mb-3 tracking-tight">
+              <h3 className="text-h3 font-heading font-bold mb-4 tracking-tight text-ivory">
                 {point.title}
               </h3>
-              <p className="text-slate-700 text-small leading-relaxed">
+              <p className="text-small text-slate-400 leading-relaxed">
                 {point.body}
               </p>
             </div>

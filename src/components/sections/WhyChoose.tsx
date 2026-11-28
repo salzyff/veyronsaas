@@ -25,35 +25,34 @@ const POINTS = [
 
 export const WhyChoose = () => (
   <section className="bg-ivory text-midnight">
-    <div className="container-section">
-      <div className="max-w-2xl mx-auto">
+    <div className="container-section px-6">
+      <div className="mx-auto text-center max-w-4xl mb-20">
         <span className="eyebrow text-midnight">Why VAYRON</span>
-        <h2 className="text-h2 font-heading font-bold mb-8 text-balance">
+        <h2 className="text-h1 font-heading font-bold mb-6 text-balance tracking-tight">
           A technology partner for serious business
         </h2>
-        <div className="space-y-8">
-          {POINTS.map((point, i) => (
-            <motion.div
-              key={point.title}
-              whileHover={{ x: -10 }}
-              className="flex gap-4 items-start"
-            >
-              <div
-                className="flex shrink-0 items-center justify-center w-10 h-10 rounded-none bg-champagne text-midnight font-heading font-bold text-sm"
-              >
-                {String.fromCharCode(65 + i)}
-              </div>
-              <div>
-                <h3 className="text-h3 font-heading font-bold mb-1">
-                  {point.title}
-                </h3>
-                <p className="text-slate-700 text-small leading-relaxed">
-                  {point.body}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+      </div>
+
+      <div className="space-y-12 max-w-4xl mx-auto">
+        {POINTS.map((point, i) => (
+          <motion.div
+            key={point.title}
+            whileHover={{ x: -8 }}
+            className="flex gap-6 items-start border-l-2 border-champagne pl-8"
+          >
+            <div className="shrink-0 w-8 h-8 rounded-none flex items-center justify-center bg-champagne text-midnight font-heading font-bold text-sm">
+              {String.fromCharCode(65 + i)}
+            </div>
+            <div>
+              <h3 className="text-h3 font-heading font-bold mb-3 tracking-tight">
+                {point.title}
+              </h3>
+              <p className="text-slate-700 text-small leading-relaxed">
+                {point.body}
+              </p>
+            </div>
+          </motion.div>
+        ))}
       </div>
     </div>
   </section>

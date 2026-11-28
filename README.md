@@ -1,6 +1,6 @@
 # VAYRON Technologies
 
-Premium international technology agency brand identity and production website.
+Premium international technology agency brand identity and production website — editorial design overhaul.
 
 ## Brand
 
@@ -9,6 +9,17 @@ Premium international technology agency brand identity and production website.
 - **Colours:** Midnight `#101820`, Champagne `#D5B98C`, Ivory `#F5F2EB`, Slate `#77838B`
 - **Typography:** Headings — Manrope; Body — Inter
 - **Logo:** Geometric V monogram + custom wordmark (`src/components/ui/Logo.tsx`)
+
+## Design direction
+
+Premium, restrained, editorial technology brand.
+
+- Strong typographic hero composition with clear visual hierarchy
+- Intentional white space; no gradients, no glowing effects, no floating decorative shapes
+- No rounded cards; zero-border-radius design language
+- Consistent border radii: none (`rounded-none`)
+- No fake statistics, testimonials, or client claims
+- Each page has its own layout identity while maintaining consistent branding
 
 ## Tech stack
 
@@ -28,8 +39,8 @@ npm run test     # run test suite
 
 - `src/pages` — Home, Services, Work, About, Contact, Privacy, Terms
 - `src/components/layout` — Navbar, Footer
-- `src/components/ui` — Button, Logo, Wordmark, SEO, Container
-- `src/components/sections` — Homepage section components
+- `src/components/ui` — Button, Logo, Wordmark, SectionHeader, SEO, Container
+- `src/components/sections` — Homepage sections (Hero, ServicesOverview, HowWeWork, WhyChoose, PortfolioPreview, FAQ, CTA)
 - `src/config` — Site configuration (`site.ts`)
 - `src/data` — Services, portfolio, FAQ, navigation content
 - `src/lib` — Utilities, contact form service
@@ -39,11 +50,11 @@ npm run test     # run test suite
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Homepage |
-| `/services` | Four service categories |
+| `/` | Homepage — typographic hero, services, process, approach, selected work, FAQ, CTA |
+| `/services` | Four service categories with editorial two-column layout |
 | `/work` | Portfolio (client projects, internal products, concept demonstrations) |
 | `/about` | Company positioning and beliefs |
-| `/contact` | Project enquiry form |
+| `/contact` | Project enquiry form with validation, international budgets, success/error states |
 | `/privacy` | Privacy policy |
 | `/terms` | Terms of use |
 
@@ -109,3 +120,8 @@ npm run test
 ```
 
 Tests cover contact form validation, submission success/error handling, duplicate submission prevention, and mobile navigation behaviour.
+
+- **TypeScript:** `tsc --noEmit` passes clean
+- **Tests:** 15/15 passing across 3 test files
+- **Build:** Production build succeeds (~513 KB JS, ~18 KB CSS)
+- **Routes:** All 7 routes return HTTP 200

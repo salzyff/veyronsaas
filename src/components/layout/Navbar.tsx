@@ -11,7 +11,6 @@ export const Navbar = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = React.useState(false);
 
-  // Toggle menu and prevent body scroll when open
   const toggleMenu = () => {
     const next = !isOpen;
     setIsOpen(next);
@@ -23,7 +22,6 @@ export const Navbar = () => {
     document.body.style.overflow = "";
   };
 
-  // Close on Escape
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeMenu();
@@ -32,7 +30,6 @@ export const Navbar = () => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Close when clicking outside the menu
   React.useEffect(() => {
     if (!isOpen) return;
     const handleClick = (e: MouseEvent) => {
@@ -51,18 +48,18 @@ export const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-midnight/80 backdrop-blur-md"
       aria-label="Main navigation"
     >
-      <div className="container-section">
+      <div className="container-section px-6">
         <div className="flex items-center justify-between py-4">
           <Link
             to="/"
             className="flex items-center gap-3"
             aria-label="VAYRON Technologies homepage"
           >
-            <Logo className="w-7 h-6 md:w-8 md:h-7" />
-            <Wordmark className="text-sm md:text-base" />
+            <Logo className="w-6 h-5 md:w-7 md:h-6" />
+            <Wordmark className="text-xs md:text-sm" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 text-small font-medium">
+          <div className="hidden md:flex items-center gap-8 text-[12px] font-heading font-semibold tracking-tight">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.name}
@@ -113,7 +110,7 @@ export const Navbar = () => {
                   onClick={closeMenu}
                   role="menuitem"
                   className={cn(
-                    "block py-3 text-base font-medium",
+                    "block py-3 text-base font-heading font-semibold tracking-tight",
                     location.pathname === link.href ? "text-champagne" : "text-slate-300 hover:text-ivory"
                   )}
                 >

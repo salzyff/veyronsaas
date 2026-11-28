@@ -12,36 +12,36 @@ export const FAQ = () => {
 
   return (
     <section className="bg-ivory text-midnight">
-      <div className="container-section">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+      <div className="container-section px-6">
+        <div className="mx-auto text-center max-w-4xl mb-20">
           <span className="eyebrow text-midnight">Questions</span>
-          <h2 className="text-h2 font-heading font-bold mb-4 text-balance">
+          <h2 className="text-h1 font-heading font-bold mb-6 text-balance tracking-tight">
             Frequently asked questions
           </h2>
-          <p className="text-slate-700 text-small">
+          <p className="text-slate-700 text-small mb-0">
             Straight answers for decision-makers considering a project with
             VAYRON.
           </p>
         </div>
 
-        <div className="max-w-2xl mx-auto space-y-4">
+        <div className="max-w-3xl mx-auto space-y-5">
           {FAQS.map((item, index) => {
             const isOpen = open === index;
             return (
               <motion.div
                 key={item.question}
                 initial={false}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                className="group border border-white/20 rounded-none"
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="group border border-white/10 rounded-none"
               >
                 <button
                   onClick={() => toggle(index)}
-                  className="flex w-full items-center justify-between px-6 py-4 text-left transition-colors"
+                  className="flex w-full items-center justify-between px-8 py-6 text-left transition-colors"
                   aria-expanded={isOpen}
                   aria-controls={`faq-${index}`}
                 >
-                  <h3 className="text-h3 font-heading font-bold text-midnight group-hover:text-champagne transition-colors flex-1 pr-4">
+                  <h3 className="text-h3 font-heading font-bold text-midnight group-hover:text-champagne transition-colors flex-1 pr-8 tracking-tight">
                     {item.question}
                   </h3>
                   {isOpen ? (
@@ -53,10 +53,10 @@ export const FAQ = () => {
                 <AnimatePresence mode="wait">
                   {isOpen && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="px-6 pb-4"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="px-8 pb-8"
                     >
                       <p className="text-slate-700 text-small leading-relaxed" id={`faq-${index}`}>
                         {item.answer}

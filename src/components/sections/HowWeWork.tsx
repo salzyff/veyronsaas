@@ -30,10 +30,10 @@ const STEPS = [
 
 export const HowWeWork = () => (
   <section className="bg-midnight">
-    <div className="container-section">
-      <div className="text-center max-w-2xl mx-auto mb-16">
+    <div className="container-section px-6">
+      <div className="mx-auto text-center max-w-4xl mb-20">
         <span className="eyebrow">Our process</span>
-        <h2 className="text-h2 font-heading font-bold mb-4 text-balance">
+        <h2 className="text-h1 font-heading font-bold mb-6 text-balance tracking-tight">
           How we work with you
         </h2>
         <p className="section-intro">
@@ -42,32 +42,34 @@ export const HowWeWork = () => (
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-4 gap-8">
-        {STEPS.map((step, i) => (
-          <motion.div
-            key={step.step}
-            whileHover={{ y: -4 }}
-            className="flex flex-col gap-4"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-none border border-white/10 text-champagne font-heading font-bold text-sm">
+      <div className="relative">
+        <div className="hidden lg:block absolute left-[calc(50%-0.5px)] top-0 bottom-0 w-[1px] bg-white/5" />
+
+        <div className="grid lg:grid-cols-4 gap-8">
+          {STEPS.map((step, i) => (
+            <motion.div
+              key={step.step}
+              whileHover={{ y: -6 }}
+              className="relative pl-12 lg:pl-0"
+            >
+              <div className="absolute -left-4 lg:static -top-1 lg:top-0 w-9 h-9 rounded-none border border-champagne text-champagne font-heading font-bold text-xs flex items-center justify-center lg:relative lg:left-auto lg:-top-4">
                 {step.step}
               </div>
-              <span className="text-h3 font-heading font-bold">
+              <span className="block text-h3 font-heading font-bold mb-3">
                 {step.title}
               </span>
-            </div>
-            <p className="text-slate-400 text-small leading-relaxed">
-              {step.body}
-            </p>
-            {i < STEPS.length - 1 && (
-              <div className="mt-8 flex items-center">
-                <ArrowRight size={16} className="text-slate-600 shrink-0" />
-                <div className="flex-1 h-[1px] bg-white/5 mx-2" />
-              </div>
-            )}
-          </motion.div>
-        ))}
+              <p className="text-slate-400 text-small leading-relaxed">
+                {step.body}
+              </p>
+              {i < STEPS.length - 1 && (
+                <div className="mt-10 flex items-center lg:mt-0 lg:h-full lg:flex-col lg:items-start">
+                  <ArrowRight size={16} className="text-slate-600 shrink-0 lg:mb-2" />
+                  <div className="flex-1 h-[1px] bg-white/5 mx-2 lg:w-[1px] lg:h-[3rem] lg:mx-0 lg:my-2" />
+                </div>
+              )}
+            </motion.div>
+          ))}
+        </div>
       </div>
     </div>
   </section>

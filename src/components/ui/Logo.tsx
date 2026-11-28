@@ -12,7 +12,7 @@ export const Logo = ({ className }: { className?: string }) => {
       role="img"
       className={cn("block shrink-0", className)}
     >
-      {/* Geometric V monogram — restrained, sophisticated, no clichés */}
+      {/* Geometric V monogram — restrained, architectural, no clichés */}
       <path
         d="M 2 28 L 10 6 L 18 28 L 26 6 L 34 28 L 34 32 L 26 32 L 26 20 L 18 32 L 10 20 L 2 32 Z"
         fill="#D5B98C"
@@ -23,7 +23,7 @@ export const Logo = ({ className }: { className?: string }) => {
 
 export const Wordmark = ({ className }: { className?: string }) => {
   return (
-    <span className={cn("font-heading font-bold tracking-tighter text-ivory", className)}>
+    <span className={cn("font-heading font-bold tracking-tight text-ivory", className)}>
       VAYRON
     </span>
   );

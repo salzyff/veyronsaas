@@ -78,7 +78,8 @@ interface FormErrors {
 const PROJECT_TYPES: Record<ProjectType, string> = {
   "digital-experiences": "Digital Experiences (websites & web apps)",
   "e-commerce": "E-commerce Solutions (online stores)",
-  "intelligent-systems": "Intelligent Business Systems (automation & software)",
+  "intelligent-systems":
+    "Intelligent Business Systems (automation & software)",
   "technology-support": "Technology Support (maintenance & hosting)",
   unsure: "Not sure yet — I would like advice",
 };
@@ -96,6 +97,12 @@ const PREFERRED_CONTACT: Record<PreferredContact, string> = {
   phone: "Phone",
 };
 
+const NEXT_STEPS = [
+  "We read every enquiry personally and reply within one business day.",
+  "You receive a clear scope, timeline and investment range.",
+  "Nothing is built until you approve the proposal.",
+];
+
 const initialData: FormData = {
   name: "",
   email: "",
@@ -107,6 +114,8 @@ const initialData: FormData = {
   preferredContact: "email",
   privacyConsent: false,
 };
+
+const ERROR_TEXT = "text-[#A6392B]";
 
 export const Contact = () => {
   const [data, setData] = React.useState<FormData>(initialData);
@@ -131,7 +140,8 @@ export const Contact = () => {
       next.budgetRange = "Please select a budget range.";
     if (!data.message.trim()) next.message = "Please describe your project.";
     else if (data.message.trim().length < 20)
-      next.message = "Please provide a little more detail (at least 20 characters).";
+      next.message =
+        "Please provide a little more detail (at least 20 characters).";
     if (!data.preferredContact)
       next.preferredContact = "Please select a preferred contact method.";
     if (!data.privacyConsent)
@@ -142,9 +152,7 @@ export const Contact = () => {
 
   const handleChange = (
     e: React.ChangeEvent<
-      | HTMLInputElement
-      | HTMLSelectElement
-      | HTMLTextAreaElement
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
     >
   ) => {
     const target = e.target as HTMLInputElement & {
@@ -207,385 +215,444 @@ export const Contact = () => {
     setSubmitMessage(null);
   };
 
+  /* ── Shared field styling: single hairline underline ─────────── */
+  const fieldBase =
+    "w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-[15px] text-midnight transition-colors duration-300 placeholder:text-midnight/30 focus:outline-none focus-visible:outline-none";
+  const fieldIdle = "border-midnight/25 focus:border-midnight";
+  const fieldError = "border-[#A6392B] focus:border-[#A6392B]";
+
+  const selectField = (hasError: boolean) =>
+    cn(fieldBase, "appearance-none pr-10", hasError ? fieldError : fieldIdle);
+
+  const labelCls =
+    "block font-heading text-[10px] font-bold uppercase tracking-[0.2em] text-midnight/50";
+
+  const Chevron = () => (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-midnight/40"
+      aria-hidden="true"
+    >
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+
   return (
-    <div className="min-h-screen flex flex-col bg-midnight text-ivory">
+    <div className="min-h-screen bg-ivory text-midnight">
       <SEO
         title="Contact — VAYRON Technologies"
         description="Start a project with VAYRON Technologies. Send us your enquiry with project type, budget range and details."
         path="/contact"
       />
       <Navbar />
-      <main className="flex-grow">
-        <section className="container-section px-6">
+      <main>
+        <section className="container-section pb-28 pt-36 md:pt-44">
           {status === "success" ? (
-            <div className="mx-auto text-center max-w-2xl py-28">
-              <div className="flex justify-center mb-12">
-                <div className="w-16 h-16 rounded-none border border-champagne flex items-center justify-center bg-champagne text-midnight">
+            <div className="mx-auto max-w-2xl py-20 text-center">
+              <div className="mb-10 flex justify-center">
+                <div className="flex h-16 w-16 items-center justify-center border border-midnight bg-midnight text-ivory">
                   <svg
-                    width="32"
-                    height="32"
+                    width="30"
+                    height="30"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.5"
+                    strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                   >
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
               </div>
-              <h2 className="text-h1 font-heading font-bold mb-8 tracking-tight">
+              <h2 className="text-h1 font-extrabold tracking-tight">
                 Thank you, {data.name.split(" ")[0]}
               </h2>
               {submitMessage && (
-                <p className="text-small text-slate-400 mb-14 leading-relaxed max-w-lg mx-auto">
+                <p className="mx-auto mt-6 max-w-md text-body text-midnight/65">
                   {submitMessage}
                 </p>
               )}
-              <p className="text-small text-slate-400 mb-16 leading-relaxed">
+              <p className="mx-auto mt-4 max-w-md text-body text-midnight/65">
                 We review every message personally and will get back to you
                 within one business day with initial thoughts and next steps.
               </p>
-              <Button variant="primary" asChild={false} onClick={resetForm}>
-                Send another enquiry
-              </Button>
+              <div className="mt-12">
+                <Button variant="outline" asChild={false} onClick={resetForm}>
+                  Send another enquiry
+                </Button>
+              </div>
             </div>
           ) : (
-            <div className="max-w-4xl mx-auto">
-              <div className="grid lg:grid-cols-2 gap-24">
-                <div className="space-y-12">
-                  <span className="eyebrow">Contact</span>
-                  <h1 className="text-h1 font-heading font-bold mb-10 text-balance tracking-tight">
-                    Start your project
+            <div className="max-w-6xl">
+              <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
+                {/* ── Left: the brief ─────────────────────────────── */}
+                <div className="lg:col-span-5">
+                  <span className="label">
+                    <span className="label-tick" />
+                    Contact
+                  </span>
+                  <h1 className="mt-8 text-h1 font-extrabold text-balance tracking-tight">
+                    Start your project.
                   </h1>
-                  <p className="text-small text-slate-400 leading-relaxed max-w-lg">
+                  <p className="mt-6 max-w-md text-body text-midnight/65">
                     Tell us about your organisation, what you want to build and
                     your budget range. We will respond with a clear proposal,
-                    timeline and investment estimate.
+                    a timeline and an investment estimate.
                   </p>
-                  <div className="space-y-10 mt-12">
+
+                  <div className="mt-12 border-t border-midnight/12">
+                    <h2 className="label mb-6 mt-8">
+                      <span className="label-tick" />
+                      What happens next
+                    </h2>
+                    <ol className="space-y-4">
+                      {NEXT_STEPS.map((step, i) => (
+                        <li key={step} className="flex gap-4">
+                          <span className="font-heading text-[11px] font-bold tracking-[0.2em] text-champagne">
+                            0{i + 1}
+                          </span>
+                          <span className="text-small text-midnight/65">
+                            {step}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div className="mt-12 space-y-4 border-t border-midnight/12 pt-8">
                     {SITE_CONFIG.contact.email && (
-                      <div className="flex items-start gap-5">
-                        <span className="text-champagne shrink-0 mt-[5px]">
-                          ✉
-                        </span>
-                        <p className="text-small text-slate-400 leading-relaxed">
-                          <a
-                            href={`mailto:${SITE_CONFIG.contact.email}`}
-                            className="text-champagne hover:text-ivory transition-colors duration-300 underline underline-offset-4"
-                          >
-                            {SITE_CONFIG.contact.email}
-                          </a>
-                        </p>
-                      </div>
-                    )}
-                    <div className="flex items-start gap-5">
-                      <span className="text-champagne shrink-0 mt-[5px]">
-                        🌍
-                      </span>
-                      <p className="text-small text-slate-400 leading-relaxed">
-                        Serving {SITE_CONFIG.contact.markets.join(", ")} and international markets
+                      <p className="text-small text-midnight/65">
+                        Email:{" "}
+                        <a
+                          href={`mailto:${SITE_CONFIG.contact.email}`}
+                          className="ulink text-midnight"
+                        >
+                          {SITE_CONFIG.contact.email}
+                        </a>
                       </p>
-                    </div>
+                    )}
+                    <p className="text-small text-midnight/65">
+                      Serving {SITE_CONFIG.contact.markets.join(", ")} and
+                      international markets.
+                    </p>
                   </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-10" noValidate>
-                  {!backendConfigured && (
-                    <div className="rounded-none border border-white/5 bg-[#0F1726]/30 p-8">
-                      <p className="text-amber-300 text-small">
-                        The contact form backend is not configured. Enquiries
-                        cannot be submitted until VITE_CONTACT_FORM_ENDPOINT is
-                        set. Please email us directly instead.
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="grid md:grid-cols-2 gap-10">
-                    <div className="space-y-4">
-                      <label
-                        className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
-                        htmlFor="name"
-                      >
-                        Full name
-                      </label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        value={data.name}
-                        onChange={handleChange}
-                        className={cn(
-                          "w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory placeholder-slate-600 focus:ring-1 focus:ring-champagne transition-colors duration-300",
-                          errors.name ? "border-red-500" : "border-white/10"
-                        )}
-                        placeholder="Your name"
-                        required
-                      />
-                      {errors.name && (
-                        <p className="text-red-400 text-xs mt-1">
-                          {errors.name}
+                {/* ── Right: the form ──────────────────────────────── */}
+                <div className="lg:col-span-7">
+                  <form
+                    onSubmit={handleSubmit}
+                    className="space-y-10"
+                    noValidate
+                  >
+                    {!backendConfigured && (
+                      <div className="border border-[#C08A2D]/40 bg-[#C08A2D]/8 p-6">
+                        <p className="text-small text-[#8A5E12]">
+                          <strong className="font-semibold">Note:</strong> The
+                          contact form backend is not configured. Enquiries
+                          cannot be submitted until VITE_CONTACT_FORM_ENDPOINT
+                          is set. Please email us directly instead.
                         </p>
-                      )}
-                    </div>
-                    <div className="space-y-4">
-                      <label
-                        className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
-                        htmlFor="email"
-                      >
-                        Email address
-                      </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={data.email}
-                        onChange={handleChange}
-                        className={cn(
-                          "w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory placeholder-slate-600 focus:ring-1 focus:ring-champagne transition-colors duration-300",
-                          errors.email ? "border-red-500" : "border-white/10"
-                        )}
-                        placeholder="you@company.com"
-                        required
-                      />
-                      {errors.email && (
-                        <p className="text-red-400 text-xs mt-1">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <label
-                      className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
-                      htmlFor="company"
-                    >
-                      Company or organisation
-                    </label>
-                    <input
-                      id="company"
-                      name="company"
-                      type="text"
-                      value={data.company}
-                      onChange={handleChange}
-                      className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory placeholder-slate-600 focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10"
-                      placeholder="Your company (optional)"
-                    />
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-10">
-                    <div className="space-y-4">
-                      <label
-                        className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
-                        htmlFor="country"
-                      >
-                        Country
-                      </label>
-                      <select
-                        id="country"
-                        name="country"
-                        value={data.country}
-                        onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10 appearance-none"
-                      >
-                        <option value="">Select a country</option>
-                        {COUNTRIES.map((c) => (
-                          <option key={c.code} value={c.code}>
-                            {c.label}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.country && (
-                        <p className="text-red-400 text-xs mt-1">
-                          {errors.country}
-                        </p>
-                      )}
-                    </div>
-                    <div className="space-y-4">
-                      <label
-                        className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
-                        htmlFor="projectType"
-                      >
-                        Service required
-                      </label>
-                      <select
-                        id="projectType"
-                        name="projectType"
-                        value={data.projectType}
-                        onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10 appearance-none"
-                      >
-                        <option value="">Select a service type</option>
-                        {Object.entries(PROJECT_TYPES).map(
-                          ([value, label]) => (
-                            <option key={value} value={value as ProjectType}>
-                              {label}
-                            </option>
-                          )
-                        )}
-                      </select>
-                      {errors.projectType && (
-                        <p className="text-red-400 text-xs mt-1">
-                          {errors.projectType}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-10">
-                    <div className="space-y-4">
-                      <label
-                        className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
-                        htmlFor="budgetRange"
-                      >
-                        Budget range
-                      </label>
-                      <select
-                        id="budgetRange"
-                        name="budgetRange"
-                        value={data.budgetRange}
-                        onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10 appearance-none"
-                      >
-                        <option value="">Select a budget range</option>
-                        {SITE_CONFIG.currencies.flatMap((currency) =>
-                          currency.ranges.map((r) => (
-                            <option
-                              key={r.value}
-                              value={r.value as BudgetRange}
-                            >
-                              [{currency.code}] {r.label}
-                            </option>
-                          ))
-                        )}
-                      </select>
-                      {errors.budgetRange && (
-                        <p className="text-red-400 text-xs mt-1">
-                          {errors.budgetRange}
-                        </p>
-                      )}
-                    </div>
-                    <div className="space-y-4">
-                      <label
-                        className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
-                        htmlFor="preferredContact"
-                      >
-                        Preferred contact method
-                      </label>
-                      <select
-                        id="preferredContact"
-                        name="preferredContact"
-                        value={data.preferredContact}
-                        onChange={handleChange}
-                        className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10 appearance-none"
-                      >
-                        {Object.entries(PREFERRED_CONTACT).map(
-                          ([value, label]) => (
-                            <option key={value} value={value as PreferredContact}>
-                              {label}
-                            </option>
-                          )
-                        )}
-                      </select>
-                      {errors.preferredContact && (
-                        <p className="text-red-400 text-xs mt-1">
-                          {errors.preferredContact}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <label
-                      className="text-slate-300 text-[11px] font-medium uppercase tracking-wider block"
-                      htmlFor="message"
-                    >
-                      Tell us about your project
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={data.message}
-                      onChange={handleChange}
-                      rows={6}
-                      className="w-full px-5 py-4 rounded-none border bg-midnight/30 text-ivory placeholder-slate-600 focus:ring-1 focus:ring-champagne transition-colors duration-300 border-white/10"
-                      placeholder="What do you want to build, and why?"
-                    />
-                    {errors.message && (
-                      <p className="text-red-400 text-xs mt-1">
-                        {errors.message}
-                      </p>
+                      </div>
                     )}
-                  </div>
 
-                  <div className="space-y-4">
-                    <div className="flex items-start gap-5">
-                      <input
-                        id="privacyConsent"
-                        name="privacyConsent"
-                        type="checkbox"
-                        checked={data.privacyConsent}
-                        onChange={handleChange}
-                        className="mt-[3px] rounded-none border bg-midnight/30 text-champagne focus:ring-champagne transition-colors duration-300 border-white/10"
-                      />
-                      <label
-                        className="text-small text-slate-400 leading-relaxed"
-                        htmlFor="privacyConsent"
-                      >
-                        I consent to VAYRON Technologies processing my details
-                        in accordance with the{" "}
-                        <a
-                          href="/privacy"
-                          className="text-champagne hover:text-ivory transition-colors duration-300 underline underline-offset-4"
-                        >
-                          Privacy Policy
-                        </a>
-                        .
+                    <div className="grid gap-10 md:grid-cols-2">
+                      <div>
+                        <label className={labelCls} htmlFor="name">
+                          Full name
+                        </label>
+                        <input
+                          id="name"
+                          name="name"
+                          type="text"
+                          value={data.name}
+                          onChange={handleChange}
+                          className={cn(
+                            fieldBase,
+                            errors.name ? fieldError : fieldIdle
+                          )}
+                          placeholder="Your name"
+                          required
+                        />
+                        {errors.name && (
+                          <p className={cn("mt-2 text-xs", ERROR_TEXT)}>
+                            {errors.name}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className={labelCls} htmlFor="email">
+                          Email address
+                        </label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          value={data.email}
+                          onChange={handleChange}
+                          className={cn(
+                            fieldBase,
+                            errors.email ? fieldError : fieldIdle
+                          )}
+                          placeholder="you@company.com"
+                          required
+                        />
+                        {errors.email && (
+                          <p className={cn("mt-2 text-xs", ERROR_TEXT)}>
+                            {errors.email}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className={labelCls} htmlFor="company">
+                        Company or organisation
                       </label>
+                      <input
+                        id="company"
+                        name="company"
+                        type="text"
+                        value={data.company}
+                        onChange={handleChange}
+                        className={cn(fieldBase, fieldIdle)}
+                        placeholder="Your company (optional)"
+                      />
+                    </div>
+
+                    <div className="grid gap-10 md:grid-cols-2">
+                      <div>
+                        <label className={labelCls} htmlFor="country">
+                          Country
+                        </label>
+                        <div className="relative">
+                          <select
+                            id="country"
+                            name="country"
+                            value={data.country}
+                            onChange={handleChange}
+                            className={selectField(!!errors.country)}
+                          >
+                            <option value="">Select a country</option>
+                            {COUNTRIES.map((c) => (
+                              <option key={c.code} value={c.code}>
+                                {c.label}
+                              </option>
+                            ))}
+                          </select>
+                          <Chevron />
+                        </div>
+                        {errors.country && (
+                          <p className={cn("mt-2 text-xs", ERROR_TEXT)}>
+                            {errors.country}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className={labelCls} htmlFor="projectType">
+                          Service required
+                        </label>
+                        <div className="relative">
+                          <select
+                            id="projectType"
+                            name="projectType"
+                            value={data.projectType}
+                            onChange={handleChange}
+                            className={selectField(!!errors.projectType)}
+                          >
+                            <option value="">Select a service type</option>
+                            {Object.entries(PROJECT_TYPES).map(
+                              ([value, label]) => (
+                                <option
+                                  key={value}
+                                  value={value as ProjectType}
+                                >
+                                  {label}
+                                </option>
+                              )
+                            )}
+                          </select>
+                          <Chevron />
+                        </div>
+                        {errors.projectType && (
+                          <p className={cn("mt-2 text-xs", ERROR_TEXT)}>
+                            {errors.projectType}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="grid gap-10 md:grid-cols-2">
+                      <div>
+                        <label className={labelCls} htmlFor="budgetRange">
+                          Budget range
+                        </label>
+                        <div className="relative">
+                          <select
+                            id="budgetRange"
+                            name="budgetRange"
+                            value={data.budgetRange}
+                            onChange={handleChange}
+                            className={selectField(!!errors.budgetRange)}
+                          >
+                            <option value="">Select a budget range</option>
+                            {SITE_CONFIG.currencies.flatMap((currency) =>
+                              currency.ranges.map((r) => (
+                                <option
+                                  key={r.value}
+                                  value={r.value as BudgetRange}
+                                >
+                                  [{currency.code}] {r.label}
+                                </option>
+                              ))
+                            )}
+                          </select>
+                          <Chevron />
+                        </div>
+                        {errors.budgetRange && (
+                          <p className={cn("mt-2 text-xs", ERROR_TEXT)}>
+                            {errors.budgetRange}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className={labelCls} htmlFor="preferredContact">
+                          Preferred contact method
+                        </label>
+                        <div className="relative">
+                          <select
+                            id="preferredContact"
+                            name="preferredContact"
+                            value={data.preferredContact}
+                            onChange={handleChange}
+                            className={selectField(!!errors.preferredContact)}
+                          >
+                            {Object.entries(PREFERRED_CONTACT).map(
+                              ([value, label]) => (
+                                <option
+                                  key={value}
+                                  value={value as PreferredContact}
+                                >
+                                  {label}
+                                </option>
+                              )
+                            )}
+                          </select>
+                          <Chevron />
+                        </div>
+                        {errors.preferredContact && (
+                          <p className={cn("mt-2 text-xs", ERROR_TEXT)}>
+                            {errors.preferredContact}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className={labelCls} htmlFor="message">
+                        Tell us about your project
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        value={data.message}
+                        onChange={handleChange}
+                        rows={5}
+                        className={cn(
+                          fieldBase,
+                          "resize-none border-b",
+                          errors.message ? fieldError : fieldIdle
+                        )}
+                        placeholder="What do you want to build, and why?"
+                      />
+                      {errors.message && (
+                        <p className={cn("mt-2 text-xs", ERROR_TEXT)}>
+                          {errors.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <div className="flex items-start gap-4">
+                        <input
+                          id="privacyConsent"
+                          name="privacyConsent"
+                          type="checkbox"
+                          checked={data.privacyConsent}
+                          onChange={handleChange}
+                          className="mt-1 h-4 w-4 shrink-0 rounded-none border border-midnight/30 bg-transparent accent-midnight focus-visible:ring-2 focus-visible:ring-champagne"
+                        />
+                        <label
+                          className="text-small leading-relaxed text-midnight/65"
+                          htmlFor="privacyConsent"
+                        >
+                          I consent to VAYRON Technologies processing my details
+                          in accordance with the{" "}
+                          <a
+                            href="/privacy"
+                            className="ulink text-midnight"
+                          >
+                            Privacy Policy
+                          </a>
+                          .
+                        </label>
+                      </div>
                       {errors.privacyConsent && (
-                        <p className="text-red-400 text-xs mt-1">
+                        <p className={cn("mt-2 text-xs", ERROR_TEXT)}>
                           {errors.privacyConsent}
                         </p>
                       )}
                     </div>
-                  </div>
 
-                  {/* Honeypot — hidden from users, filled by bots */}
-                  <input
-                    name="_confirm"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    style={{
-                      position: "absolute",
-                      left: "-9999px",
-                      width: "1px",
-                      height: "1px",
-                      overflow: "hidden",
-                    }}
-                    aria-hidden="true"
-                  />
+                    {/* Honeypot — hidden from users, filled by bots */}
+                    <input
+                      name="_confirm"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      style={{
+                        position: "absolute",
+                        left: "-9999px",
+                        width: "1px",
+                        height: "1px",
+                        overflow: "hidden",
+                      }}
+                      aria-hidden="true"
+                    />
 
-                  <p className="text-[11px] text-slate-600">
-                    We do not share your details with any third party.
-                  </p>
+                    <div className="flex flex-col gap-6 border-t border-midnight/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="max-w-xs text-[11px] text-midnight/45">
+                        We do not share your details with any third party.
+                      </p>
+                      <Button
+                        variant="solid"
+                        type="submit"
+                        disabled={status === "submitting" || !backendConfigured}
+                        className="w-full px-8 py-3.5 sm:w-auto"
+                      >
+                        {status === "submitting" ? "Sending…" : "Send Enquiry"}
+                      </Button>
+                    </div>
 
-                  <Button
-                    variant="primary"
-                    type="submit"
-                    disabled={status === "submitting" || !backendConfigured}
-                    className="w-full py-4"
-                  >
-                    {status === "submitting" ? "Sending…" : "Send Enquiry"}
-                  </Button>
-                  {status === "error" && submitMessage && (
-                    <p className="text-red-400 text-xs mt-4">
-                      {submitMessage}
-                    </p>
-                  )}
-                </form>
+                    {status === "error" && submitMessage && (
+                      <p className={cn("text-small", ERROR_TEXT)}>
+                        {submitMessage}
+                      </p>
+                    )}
+                  </form>
+                </div>
               </div>
             </div>
           )}

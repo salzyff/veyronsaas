@@ -1,107 +1,86 @@
 # VAYRON Technologies
 
-Premium international technology agency brand identity and production website — elegant design overhaul.
+Premium international technology agency website — complete ground-up redesign.
 
-## Design Direction
+## Design direction
 
-**Elegant, restrained, editorial technology brand.**
+**Studio Editorial** — a light-first design language built on paper, ink and a single metal accent. The site reads like a well-set publication, not a template.
 
-Brand palette:
-- **Midnight:** `#0B1118` (backgrounds)
-- **Champagne:** `#C9AE7C` (accents, links, highlights)
-- **Ivory:** `#F7F5F0` (text highlights, light sections)
-- **Slate:** `#64748B` (muted text)
+- **Base:** ivory paper `#F5F2EB` across the site
+- **Ink:** midnight `#101820` for type and structural borders
+- **Accent:** champagne `#D5B98C` used sparingly — rules, numerals, hover
+- **Muted:** mist `#77838B` and ink-at-opacity for secondary copy
 
-Typography:
-- **Headings:** Manrope (bold, tight tracking)
-- **Body:** Inter (relaxed line-height, elegant proportions)
+Midnight bands (process, closing CTA, footer) interrupt the ivory to create rhythm and to mark the emotional high points of the page.
 
-Design principles:
-- Zero rounded corners (`rounded-none`) — clean, architectural edges
-- Generous whitespace and breathing room
-- Strong typographic hierarchy with clamp-based fluid type
-- No gradients, no glows, no floating decorative shapes
-- No repetitive card grids — each section has its own layout identity
-- Subtle borders (`border-white/5`) with Champagne hover states
-- Smooth 300ms transitions throughout
+**Typography**
+
+- Headings: Manrope — tight tracking, heavy weights, large fluid sizes
+- Body: Inter — relaxed measure, `1.75` line-height for readability
+
+**Structural devices**
+
+- Hairline rules (1px ink at 12%) replace cards — every section is a list
+- Editorial index rows with numerals `01 → 04`
+- Micro-labels with a champagne tick before every heading
+- Zero rounded corners, zero gradients, zero decorative blobs
+
+## Layout identity per page
+
+| Route | Identity |
+|-------|----------|
+| `/` | Typographic hero with a composed capabilities index, then alternating editorial list sections and midnight bands |
+| `/services` | Sticky left identity column, hairline-separated deliverable rows |
+| `/work` | Wide project rows with truthful status chips, grouped by category |
+| `/about` | Numbered commitments, then bordered capability/markets panels |
+| `/contact` | Editorial brief on the left, single-hairline-underline form on the right |
+| `/privacy`, `/terms` | Sticky legal label with a hairline-divided document |
+
+## Accessibility
+
+- Visible `:focus-visible` outlines in midnight at 3px offset
+- `prefers-reduced-motion` honoured — all `Reveal` entrances collapse to static
+- Body text ≥ 4.5:1 contrast on ivory (ink at 60–70% opacity); ivory at 60% on midnight ≥ 4.5:1
+- Error states carry both a red border and a text message, never colour alone
 
 ## Tech stack
 
-React, Vite, TypeScript, Tailwind CSS, Framer Motion, Lucide icons, React Router, react-helmet-async, Vitest.
+React 19, Vite 8, TypeScript, Tailwind CSS 3, Framer Motion, Lucide icons, React Router 7, react-helmet-async, Vitest.
 
-## Getting started
+## Commands
 
 ```bash
 npm install
-npm run dev      # dev server at http://localhost:5173
+npm run dev      # dev server
 npm run build    # production build to /dist
-npm run preview  # preview production build locally
+npm run preview  # preview production build
 npm run test     # run test suite
 ```
 
-## Site structure
-
-- `src/pages` — Home, Services, Work, About, Contact, Privacy, Terms
-- `src/components/layout` — Navbar, Footer
-- `src/components/ui` — Button, Logo, Wordmark, SectionHeader, SEO, Container
-- `src/components/sections` — Homepage sections (Hero, ServicesOverview, HowWeWork, WhyChoose, PortfolioPreview, FAQ, CTA)
-- `src/config` — Site configuration (`site.ts`)
-- `src/data` — Services, portfolio, FAQ, navigation content
-- `src/lib` — Utilities, contact form service
-- `src/test` — Test setup
-
-## Routes
-
-| Route | Purpose |
-|-------|---------|
-| `/` | Homepage — typographic hero, services, process, approach, selected work, FAQ, CTA |
-| `/services` | Four service categories with editorial two-column layout |
-| `/work` | Portfolio (client projects, internal products, concept demonstrations) |
-| `/about` | Company positioning and beliefs |
-| `/contact` | Project enquiry form with validation, international budgets, success/error states |
-| `/privacy` | Privacy policy |
-| `/terms` | Terms of use |
-
 ## Environment configuration
 
-Copy `.env.example` to `.env.local` (development) or set these variables in your deployment platform:
+Copy `.env.example` to `.env.local` or set these in your deployment platform:
 
 ```
-VITE_SITE_URL=                      # Production domain (for canonical URLs, Open Graph)
-VITE_CONTACT_FORM_ENDPOINT=         # Contact form backend endpoint
-VITE_CONTACT_EMAIL=                 # Contact email displayed on the site
+VITE_SITE_URL=                  # Production domain (canonical URLs, Open Graph)
+VITE_CONTACT_FORM_ENDPOINT=     # Contact form backend endpoint
+VITE_CONTACT_EMAIL=             # Contact email displayed on the site
 ```
 
-### Contact form backend configuration
+When `VITE_CONTACT_FORM_ENDPOINT` is not set, the contact form shows a clear "backend not configured" notice and disables submission instead of falsely confirming it. No secrets are bundled in frontend code.
 
-The contact form submits to `VITE_CONTACT_FORM_ENDPOINT`. When not set, the form shows a clear "backend not configured" message instead of falsely confirming submission.
+## Deploying an SPA
 
-**Steps to connect the contact form to a real inbox:**
+Configure a fallback to `index.html` so deep links work.
 
-1. Choose a form-handling service (Formspree, Netlify Forms, AWS API Gateway + Lambda, or your own API).
-2. Create an endpoint that accepts `POST` JSON with the contact form fields.
-3. Set `VITE_CONTACT_FORM_ENDPOINT` to that endpoint URL at deploy time.
-4. Implement backend validation: require all fields, validate email format, enforce message minimum length, require privacy consent, and reject submissions where the honeypot field (`_confirm`) is populated.
-5. Return `{ success: true, message: "..." }` on success, or an appropriate HTTP error status on failure.
+- **Vercel:** `vercel.json` rewrite to `/index.html`
+- **Netlify:** `_redirects` with `/* /index.html 200`
+- **Cloudflare Pages:** `_redirects` file or dashboard rule
+- **S3 + CloudFront:** CloudFront function or Lambda@Edge rewrite
 
-No API keys or secrets are bundled in frontend code. The endpoint URL is the only configuration needed.
+## Legal pages
 
-## SPA routing configuration
-
-The application is a single-page app. When deploying to a static host, configure SPA fallback so that refreshing `/services`, `/work`, `/about`, `/contact`, `/privacy`, or `/terms` serves `index.html` instead of producing a 404.
-
-- **Vercel:** Add a `vercel.json` with a rewrite rule to `index.html`.
-- **Netlify:** Add a `_redirects` file with `/* /index.html 200`.
-- **Cloudflare Pages:** Add a `_redirects` file or configure in dashboard.
-- **S3 + CloudFront:** Use CloudFront functions or Lambda@Edge to rewrite to `index.html`.
-
-## Legal page placeholders
-
-The `/privacy` and `/terms` pages contain placeholder notices stating they have not received independent legal review. Before public launch:
-
-- Complete all business detail placeholders (email, company name, address if applicable).
-- Have the documents reviewed by legal counsel.
-- Remove the placeholder notices.
+`/privacy` and `/terms` carry notices that they have not received independent legal review. Complete all business placeholders and obtain legal review before public launch.
 
 ## Pre-launch checklist
 
@@ -111,23 +90,14 @@ The `/privacy` and `/terms` pages contain placeholder notices stating they have 
 - [ ] Complete legal page placeholders and obtain legal review
 - [ ] Confirm trademark/domain clearance for "VAYRON Technologies"
 - [ ] Configure SPA fallback on your hosting platform
-- [ ] Verify no secrets are committed to version control
 
 ## Honesty
 
-No client results, testimonials, statistics, or logos are fabricated. All portfolio work is clearly labelled by status (client project, internal product, or concept demonstration). No claims are made that cannot be verified.
+No client results, testimonials, statistics, or logos are fabricated. All portfolio work is labelled by status (client project, internal product, or concept demonstration).
 
-## Testing
-
-```bash
-npm run test
-```
-
-Tests cover contact form validation, submission success/error handling, duplicate submission prevention, and mobile navigation behaviour.
-
-### Quality verification
+## Quality verification
 
 - **TypeScript:** `tsc --noEmit` passes clean
 - **Tests:** 15/15 passing across 3 test files
-- **Build:** Production build succeeds (~515 KB JS, ~18 KB CSS)
-- **Routes:** All 7 routes return HTTP 200
+- **Build:** production build succeeds (~517 KB JS, ~21 KB CSS)
+- **Routes:** all 7 routes return HTTP 200

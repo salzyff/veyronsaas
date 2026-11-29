@@ -4,15 +4,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Elegant design tokens */
+/* ── Design tokens ─────────────────────────────────────────────── */
 :root {
-  --midnight: #0B1118;
-  --champagne: #C9AE7C;
-  --ivory: #F7F5F0;
-  --slate: #64748B;
-  --border: rgba(255, 255, 255, 0.06);
-  --border-hover: rgba(201, 174, 124, 0.4);
-  --text-muted: #94A3B8;
+  --midnight: #101820;
+  --champagne: #D5B98C;
+  --ivory: #F5F2EB;
+  --mist: #77838B;
 }
 
 @layer base {
@@ -24,14 +21,14 @@
   }
 
   body {
-    background-color: var(--midnight);
-    color: var(--ivory);
+    background-color: var(--ivory);
+    color: var(--midnight);
     font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   }
 
-  body::selection {
-    background-color: var(--champagne);
-    color: var(--midnight);
+  ::selection {
+    background-color: var(--midnight);
+    color: var(--ivory);
   }
 
   h1,
@@ -40,50 +37,12 @@
   h4,
   .font-heading {
     font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
-    color: #ffffff;
-  }
-
-  h1 {
-    font-size: clamp(2.75rem, 6vw + 1rem, 5rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    font-weight: 800;
-  }
-
-  h2 {
-    font-size: clamp(2rem, 4vw + 0.5rem, 3rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-weight: 800;
-  }
-
-  h3 {
-    font-size: 1.5rem;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    font-weight: 700;
-  }
-
-  p {
-    color: var(--text-muted);
-  }
-
-  .text-body {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--text-muted);
-  }
-
-  .text-small {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--text-muted);
+    color: var(--midnight);
   }
 
   :focus-visible {
-    outline: 2px solid var(--champagne);
-    outline-offset: 2px;
-    border-radius: 0;
+    outline: 2px solid var(--midnight);
+    outline-offset: 3px;
   }
 
   :focus:not(:focus-visible) {
@@ -92,72 +51,90 @@
 }
 
 @layer components {
+  /* Page gutter + measure. One container for the entire site. */
   .container-section {
-    padding: clamp(4rem, 10vw, 8rem) 1.5rem;
+    width: 100%;
+    max-width: 84rem;
     margin-left: auto;
     margin-right: auto;
-    max-width: 80rem;
+    padding-left: clamp(1.25rem, 5vw, 3rem);
+    padding-right: clamp(1.25rem, 5vw, 3rem);
   }
 
-  .eyebrow {
-    color: var(--champagne);
-    font-size: 0.7rem;
+  /* Editorial micro-label — used above every heading. */
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
     font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.6875rem;
     font-weight: 700;
-    letter-spacing: 0.35em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     line-height: 1;
+    color: rgba(16, 24, 32, 0.55);
+  }
+
+  /* The champagne tick that precedes a label. */
+  .label-tick {
     display: block;
-    margin-bottom: 1.5rem;
-  }
-
-  .section-intro {
-    color: var(--text-muted);
-    font-size: 1.125rem;
-    line-height: 1.7;
-    max-width: 42rem;
-    margin: 0 auto 4rem;
-  }
-
-  .elegant-rule {
+    width: 1.75rem;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--champagne), transparent);
-    width: 6rem;
-    margin-left: 0;
-    margin-right: 0;
-    margin-bottom: 3rem;
-    border: none;
+    background-color: var(--champagne);
+    flex: none;
   }
 
-  .link-text {
-    color: var(--champagne);
-    font-size: 0.875rem;
-    text-decoration-line: underline;
-    text-underline-offset: 0.35rem;
-    text-decoration-color: rgba(201, 174, 124, 0.35);
-    transition: all 0.3s ease;
+  /* Variant for use on midnight bands. */
+  .label-on-dark {
+    color: rgba(245, 242, 235, 0.6);
   }
 
-  .link-text:hover {
-    color: var(--ivory);
-    text-decoration-color: var(--champagne);
+  /* Hairline rules — the structural device of the whole design. */
+  .rule {
+    height: 1px;
+    background-color: rgba(16, 24, 32, 0.12);
+    border: 0;
   }
 
-  .elegant-card {
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.02);
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  .rule-on-dark {
+    height: 1px;
+    background-color: rgba(245, 242, 235, 0.14);
+    border: 0;
   }
 
-  .elegant-card:hover {
-    border-color: var(--border-hover);
-    background: rgba(255, 255, 255, 0.04);
-    transform: translateY(-2px);
+  /* Editorial text link with a champagne underline that grows on hover. */
+  .ulink {
+    position: relative;
+    color: var(--midnight);
+    text-decoration: none;
+  }
+
+  .ulink::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: var(--champagne);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ulink:hover::after,
+  .ulink:focus-visible::after {
+    transform: scaleX(1);
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Subtle ink wash for alternating light bands. */
+  .wash {
+    background-color: rgba(16, 24, 32, 0.035);
   }
 }

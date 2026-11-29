@@ -10,14 +10,14 @@ import { CTA } from "@/components/sections/CTA";
 import { SEO } from "@/components/ui/SEO";
 
 export const Home = () => (
-  <div className="min-h-screen flex flex-col bg-midnight text-ivory">
+  <div className="min-h-screen bg-ivory text-midnight">
     <SEO
       title="VAYRON Technologies — Digital Technology Partner"
-      description="Build a stronger digital future. Websites, e-commerce, intelligent business systems and technology support for ambitious organisations in Nigeria, the UK, the US, Canada and worldwide."
+      description="Websites, e-commerce, custom software and intelligent systems for ambitious organisations in Nigeria, the United Kingdom, the United States, Canada and worldwide."
       path="/"
     />
     <Navbar />
-    <main className="flex-grow">
+    <main>
       <Hero />
       <ServicesOverview />
       <HowWeWork />

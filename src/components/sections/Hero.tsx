@@ -1,96 +1,141 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
+import { SERVICE_OVERVIEW } from "@/data/services";
+import { SITE_CONFIG } from "@/config/site";
 
-const ArrowIcon = () => (
+const ArrowGlyph = ({ className = "" }: { className?: string }) => (
   <svg
-    width="18"
-    height="18"
+    width="16"
+    height="16"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="ml-1 shrink-0"
+    className={className}
+    aria-hidden="true"
   >
-    <polyline points="9 18 15 12 9 6" />
+    <path d="M5 12h14" />
+    <path d="M13 6l6 6-6 6" />
   </svg>
 );
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0 },
-};
+export const Hero = () => {
+  const reduce = useReducedMotion();
+  const rise = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 28 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
+        };
 
-export const Hero = () => (
-  <section className="relative bg-midnight overflow-hidden min-h-[90vh] flex items-center">
-    <div className="container-section px-6 relative z-10">
-      <div className="grid md:grid-cols-2 gap-16 items-center">
-        <div className="space-y-10 max-w-4xl">
-          <motion.div
-            initial={fadeIn.hidden}
-            animate={fadeIn.visible}
-            transition={{ delay: 0.1 }}
-          >
-            <span className="eyebrow">Digital Technology Partner</span>
-          </motion.div>
+  return (
+    <section className="bg-ivory">
+      <div className="container-section">
+        <div className="grid items-center gap-16 pb-24 pt-36 md:pt-44 lg:min-h-[92vh] lg:grid-cols-12 lg:gap-14 lg:pb-28">
+          {/* ── Left: the argument ─────────────────────────────── */}
+          <div className="lg:col-span-7">
+            <motion.div {...rise(0.05)}>
+              <span className="label">
+                <span className="label-tick" />
+                Digital Technology Partner
+              </span>
+            </motion.div>
 
-          <motion.h1
-            initial={fadeIn.hidden}
-            animate={fadeIn.visible}
-            transition={{ delay: 0.25 }}
-            className="mb-8 text-balance tracking-tight"
-          >
-            Build a stronger digital future.
-          </motion.h1>
-
-          <motion.p
-            initial={fadeIn.hidden}
-            animate={fadeIn.visible}
-            transition={{ delay: 0.4 }}
-            className="text-body max-w-xl mb-10"
-          >
-            We help ambitious businesses transform ideas into powerful digital
-            experiences, intelligent systems and technology solutions built for
-            growth.
-          </motion.p>
-
-          <motion.div
-            initial={fadeIn.hidden}
-            animate={fadeIn.visible}
-            transition={{ delay: 0.55 }}
-            className="flex flex-col sm:flex-row gap-6 sm:items-start"
-          >
-            <Link to="/contact">
-              <Button variant="primary" asChild={false} className="w-full sm:w-auto py-3">
-                Start a Project <ArrowIcon />
-              </Button>
-            </Link>
-            <Link to="/work">
-              <Button variant="outline" asChild={false} className="w-full sm:w-auto py-3">
-                Explore Our Work
-              </Button>
-            </Link>
-          </motion.div>
-        </div>
-
-        <div className="hidden lg:block">
-          <div className="relative h-[700px] w-full flex items-center justify-center">
-            <motion.div
-              initial={fadeIn.hidden}
-              animate={fadeIn.visible}
-              transition={{ delay: 0.7 }}
-              className="relative z-10"
+            <motion.h1
+              {...rise(0.15)}
+              className="mt-8 text-display font-extrabold text-balance"
             >
-              <div className="flex flex-col items-center gap-8 text-slate-500 text-[11px] font-heading font-bold tracking-widest uppercase border-t border-white/5 pt-12">
-                <span className="w-px h-3 bg-champagne" />
-                Built for what comes next.
-              </div>
+              Technology your business can build on.
+            </motion.h1>
+
+            <motion.p
+              {...rise(0.28)}
+              className="mt-8 max-w-xl text-body text-midnight/70"
+            >
+              VAYRON Technologies designs and builds websites, commerce
+              platforms, custom software and intelligent systems for ambitious
+              organisations — delivered with clarity, rigour and restraint.
+            </motion.p>
+
+            <motion.div {...rise(0.4)} className="mt-10 flex flex-wrap gap-4">
+              <Link to="/contact">
+                <Button variant="solid" className="px-7 py-3.5">
+                  Start a project
+                  <ArrowGlyph className="ml-1" />
+                </Button>
+              </Link>
+              <Link to="/work">
+                <Button variant="outline" className="px-7 py-3.5">
+                  Explore our work
+                </Button>
+              </Link>
             </motion.div>
           </div>
+
+          {/* ── Right: the composed supporting visual ─────────── */}
+          <motion.div {...rise(0.5)} className="lg:col-span-5">
+            <div className="border border-midnight/12 bg-midnight/[0.02] p-8 md:p-10">
+              <div className="mb-8 flex items-center justify-between">
+                <span className="label">
+                  <span className="label-tick" />
+                  Capabilities
+                </span>
+                <span className="font-heading text-[10px] font-bold uppercase tracking-[0.22em] text-midnight/35">
+                  Index
+                </span>
+              </div>
+
+              <ul className="border-t border-midnight/12">
+                {SERVICE_OVERVIEW.map((service, i) => (
+                  <li key={service.id} className="border-b border-midnight/12">
+                    <Link
+                      to={`/services#${service.id}`}
+                      className="group flex items-center gap-5 py-5"
+                    >
+                      <span className="font-heading text-[10px] font-bold tracking-[0.18em] text-midnight/35">
+                        0{i + 1}
+                      </span>
+                      <span className="ulink font-heading text-[15px] font-semibold tracking-tight">
+                        {service.title}
+                      </span>
+                      <ArrowGlyph className="ml-auto shrink-0 text-midnight/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-champagne" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-8 text-small text-midnight/55">
+                Four disciplines, one standard of execution — and a single
+                point of accountability.
+              </p>
+            </div>
+          </motion.div>
         </div>
+
+        {/* ── Markets strip ────────────────────────────────────── */}
+        <motion.div
+          {...rise(0.6)}
+          className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-midnight/12 py-6"
+        >
+          <span className="font-heading text-[10px] font-bold uppercase tracking-[0.22em] text-midnight/40">
+            Markets
+          </span>
+          {[...SITE_CONFIG.contact.markets, "International"].map((m) => (
+            <span
+              key={m}
+              className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-midnight/55"
+            >
+              {m}
+            </span>
+          ))}
+        </motion.div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};

@@ -7,6 +7,8 @@ import { About } from "@/pages/About";
 import { Contact } from "@/pages/Contact";
 import { Privacy } from "@/pages/Privacy";
 import { Terms } from "@/pages/Terms";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 const APP_TITLE = "VAYRON Technologies";
 const APP_DESCRIPTION =
@@ -64,19 +66,27 @@ export const App = () => (
         <Route
           path="*"
           element={
-            <div className="min-h-screen flex items-center justify-center bg-midnight text-ivory">
-              <div className="text-center">
-                <h1 className="text-4xl font-bold mb-2">Page not found</h1>
-                <p className="text-slate-400 mb-6">
-                  The page you are looking for does not exist.
+            <div className="min-h-screen bg-ivory text-midnight">
+              <Navbar />
+              <main className="container-section flex min-h-[70vh] flex-col items-center justify-center py-36 text-center">
+                <span className="label">
+                  <span className="label-tick" />
+                  Error 404
+                </span>
+                <h1 className="mt-8 text-h1 font-extrabold tracking-tight">
+                  Page not found
+                </h1>
+                <p className="mt-6 max-w-md text-body text-midnight/65">
+                  The page you are looking for does not exist or has moved.
                 </p>
                 <a
                   href="/"
-                  className="text-champagne hover:text-ivory underline"
+                  className="ulink mt-10 font-heading text-[11px] font-bold uppercase tracking-[0.2em]"
                 >
                   Return to homepage
                 </a>
-              </div>
+              </main>
+              <Footer />
             </div>
           }
         />

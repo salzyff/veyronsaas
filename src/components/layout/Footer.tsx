@@ -4,125 +4,116 @@ import { Logo, Wordmark } from "@/components/ui/Logo";
 import { FOOTER_LINKS } from "@/data/nav";
 import { SITE_CONFIG } from "@/config/site";
 
+const SERVICE_ANCHORS = [
+  { label: "Digital Experiences", href: "/services#digital-experiences" },
+  { label: "E-commerce Solutions", href: "/services#e-commerce" },
+  {
+    label: "Intelligent Business Systems",
+    href: "/services#intelligent-systems",
+  },
+  { label: "Technology Support", href: "/services#technology-support" },
+];
+
 export const Footer = () => (
-  <footer className="border-t border-white/5 bg-midnight">
-    <div className="container-section px-6">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-16">
-        <div className="col-span-1 md:col-span-1">
-          <div className="flex items-center gap-3 mb-8">
-            <Logo className="w-6 h-5 md:w-7 md:h-6" />
-            <Wordmark className="text-xs md:text-sm tracking-[-0.01em]" />
+  <footer className="bg-midnight text-ivory">
+    <div className="container-section">
+      <div className="py-24 md:py-28">
+        {/* Brand headline */}
+        <div className="mb-20">
+          <div className="mb-10 flex items-center gap-3 text-ivory">
+            <Logo className="h-6 w-7" />
+            <Wordmark className="text-[13px] text-ivory" />
           </div>
-          <p className="text-slate-400 text-[13px] leading-relaxed max-w-xs">
-            VAYRON Technologies is a technology partner helping businesses
-            improve their digital presence and operations through websites,
-            e-commerce systems, custom software, business automation and
-            ongoing technical support.
+          <p className="max-w-md text-body text-ivory/60">
+            A technology partner for businesses that need their digital
+            foundations to be right — websites, commerce, custom software and
+            intelligent systems, delivered with clarity.
           </p>
         </div>
 
-        <div>
-          <h3 className="text-h3 font-heading font-bold mb-8 text-ivory tracking-tight">
-            Services
-          </h3>
-          <ul className="space-y-5 text-slate-400 text-[13px]">
-            <li>
-              <Link
-                to="/services#digital-experiences"
-                className="link-text"
-              >
-                Digital Experiences
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/services#e-commerce"
-                className="link-text"
-              >
-                E-commerce Solutions
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/services#intelligent-systems"
-                className="link-text"
-              >
-                Intelligent Business Systems
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/services#technology-support"
-                className="link-text"
-              >
-                Technology Support
-              </Link>
-            </li>
-          </ul>
-        </div>
+        <div className="grid gap-14 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <h3 className="label label-on-dark mb-6">
+              <span className="label-tick" />
+              Services
+            </h3>
+            <ul className="space-y-4">
+              {SERVICE_ANCHORS.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    to={s.href}
+                    className="ulink text-small text-ivory/70 hover:text-ivory"
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <div>
-          <h3 className="text-h3 font-heading font-bold mb-8 text-ivory tracking-tight">
-            Company
-          </h3>
-          <ul className="space-y-5 text-slate-400 text-[13px]">
-            <li>
-              <Link to="/about" className="link-text">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link to="/work" className="link-text">
-                Work
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact" className="link-text">
-                Contact
-              </Link>
-            </li>
-            {FOOTER_LINKS.map((link) => (
-              <li key={link.name}>
-                <Link to={link.href} className="link-text">
-                  {link.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+          <div className="md:col-span-3">
+            <h3 className="label label-on-dark mb-6">
+              <span className="label-tick" />
+              Company
+            </h3>
+            <ul className="space-y-4">
+              {[
+                { label: "About", href: "/about" },
+                { label: "Work", href: "/work" },
+                { label: "Contact", href: "/contact" },
+                ...FOOTER_LINKS.map((l) => ({ label: l.name, href: l.href })),
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link
+                    to={l.href}
+                    className="ulink text-small text-ivory/70 hover:text-ivory"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <div>
-          <h3 className="text-h3 font-heading font-bold mb-8 text-ivory tracking-tight">
-            Get in touch
-          </h3>
-          <ul className="space-y-6 text-slate-400 text-[13px]">
-            <li className="flex items-start gap-4">
-              <p className="leading-none">
-                Serving {SITE_CONFIG.contact.markets.join(", ")} and international markets
-              </p>
-            </li>
+          <div className="md:col-span-4">
+            <h3 className="label label-on-dark mb-6">
+              <span className="label-tick" />
+              Get in touch
+            </h3>
+            <p className="mb-6 text-small text-ivory/60">
+              Serving {SITE_CONFIG.contact.markets.join(", ")} and
+              international markets.
+            </p>
             {SITE_CONFIG.contact.email && (
-              <li className="flex items-start gap-4">
-                <Mail size={16} className="text-slate-600 mt-0.5 shrink-0" />
-                <a
-                  href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="text-champagne hover:text-ivory transition-colors duration-300 underline underline-offset-4"
-                >
-                  {SITE_CONFIG.contact.email}
-                </a>
-              </li>
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="inline-flex items-center gap-3 text-small text-ivory transition-colors duration-300 hover:text-champagne"
+              >
+                <Mail size={15} className="text-champagne" />
+                {SITE_CONFIG.contact.email}
+              </a>
             )}
-          </ul>
+          </div>
         </div>
       </div>
 
-      <div className="mt-24 pt-16 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-        <p className="text-slate-500 text-[11px]">
-          © {new Date().getFullYear()} VAYRON Technologies. All rights reserved.
+      {/* Oversized wordmark — the closing brand gesture */}
+      <div
+        aria-hidden="true"
+        className="select-none pt-10 pb-6 font-heading text-[clamp(3.5rem,13vw,11rem)] font-extrabold leading-none tracking-[-0.04em] text-ivory/[0.07]"
+      >
+        VAYRON
+      </div>
+
+      <div className="rule-on-dark" />
+      <div className="flex flex-col items-center justify-between gap-4 py-8 text-[11px] text-ivory/45 md:flex-row">
+        <p>
+          © {new Date().getFullYear()} VAYRON Technologies. All rights
+          reserved.
         </p>
-        <p className="text-slate-500 text-[11px]">
-          No client results, testimonials or statistics shown on this site are fabricated.
-          Demonstrations are labelled as such.
+        <p>
+          No client results, testimonials or statistics shown on this site are
+          fabricated. Demonstrations are labelled as such.
         </p>
       </div>
     </div>
